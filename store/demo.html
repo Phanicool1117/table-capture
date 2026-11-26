@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Weekly Sales Report</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font:15px system-ui,Segoe UI,sans-serif;background:#f3f5f9;color:#1c2330;display:flex;min-height:100vh}
+  aside{width:220px;background:#16202e;color:#c9d3e3;padding:24px 18px}
+  aside b{display:block;color:#fff;font-size:18px;margin-bottom:28px} aside div{padding:10px 12px;border-radius:8px;margin-bottom:4px} aside .on{background:#243247;color:#fff}
+  main{flex:1;padding:32px 40px}
+  h1{margin:0 0 4px;font-size:26px} p.sub{margin:0 0 24px;color:#6b778c}
+  .cards{display:flex;gap:16px;margin-bottom:28px}
+  .card{flex:1;background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .card small{color:#6b778c}.card strong{display:block;font-size:26px;margin-top:6px}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid #e8ecf3} th{background:#f7f9fc;color:#4a566b;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+  td:not(:first-child),th:not(:first-child){text-align:right}
+</style></head>
+<body>
+<aside><b>Northwind Ops</b><div>Overview</div><div class="on">Weekly report</div><div>Customers</div><div>Refunds</div><div>Settings</div></aside>
+<main>
+  <h1>Weekly Sales Report</h1><p class="sub">Sample data for illustration</p>
+  <div class="cards"><div class="card"><small>Orders</small><strong>1,284</strong></div><div class="card"><small>Revenue</small><strong>$86,420</strong></div><div class="card"><small>Refunds</small><strong>$1,930</strong></div></div>
+  <table>
+    <thead><tr><th>Region</th><th>Orders</th><th>Revenue</th><th>Refunds</th><th>Conversion</th></tr></thead>
+    <tbody>
+      <tr><td>North America</td><td>412</td><td>$31,780</td><td>$640</td><td>3.4%</td></tr>
+      <tr><td>Europe</td><td>356</td><td>$24,115</td><td>$520</td><td>2.9%</td></tr>
+      <tr><td>Asia Pacific</td><td>301</td><td>$17,960</td><td>$410</td><td>2.2%</td></tr>
+      <tr><td>Latin America</td><td>138</td><td>$8,240</td><td>$235</td><td>1.8%</td></tr>
+      <tr><td>Middle East</td><td>77</td><td>$4,325</td><td>$125</td><td>1.5%</td></tr>
+    </tbody>
+  </table>
+</main>
+<script>window.chrome={storage:{local:{get:()=>Promise.resolve({}),set:()=>Promise.resolve()}}}; // stand-in for the extension storage API</script>
+<script src="../extract.js"></script>
+<script src="../content.js"></script>
+<script>
+  // Drives the real extension code: #pick = hovering a table, #done = after clicking it.
+  const cell = document.querySelector("tbody tr:nth-child(2) td:nth-child(3)");
+  const fire = (type) => cell.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true }));
+  window.__tc.run();
+  setTimeout(() => { fire("mousemove"); if (location.hash === "#done") fire("click"); }, 300);
+</script>
+</body></html>
